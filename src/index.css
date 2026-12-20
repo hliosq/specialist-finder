@@ -96,8 +96,11 @@ button {
   font-size: 15px;
 }
 
-.chip:disabled {
-  color: var(--text-faint);
+.chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
 }
 
 .primary {
@@ -113,6 +116,188 @@ button {
 
 .primary:disabled {
   opacity: 0.45;
+}
+
+/* 보조 버튼 (내 위치, 찾기, 다시 시도) */
+.secondary {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.secondary:disabled {
+  color: var(--text-faint);
+}
+
+.wide {
+  width: 100%;
+}
+
+.link-button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 위치 고르기 */
+.location {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.place-form {
+  display: flex;
+  gap: 8px;
+}
+
+.place-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px; /* 16px보다 작으면 아이폰에서 입력할 때 화면이 확대돼요 */
+}
+
+.place-form input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  background: var(--surface);
+}
+
+.place-chosen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  margin-bottom: 24px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.field-error {
+  margin: 0;
+  font-size: 14px;
+  color: #c4361b;
+}
+
+/* 반경 고르기 */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 28px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.segmented button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+
+/* 결과 영역 */
+.result-box {
+  margin-top: 16px;
+  padding: 24px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+  animation: rise 0.3s ease-out both;
+}
+
+.result-box p {
+  margin: 0 0 8px;
+}
+
+.result-box.error {
+  color: #c4361b;
+}
+
+.result-box.error .secondary {
+  margin-top: 8px;
+}
+
+.result-summary {
+  font-size: 17px;
+}
+
+.result-summary strong {
+  color: var(--accent);
+}
+
+.preview-list {
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.preview-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.preview-list span {
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 12px;
+  border: 3px solid var(--accent-soft);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 화면에는 안 보이지만 화면 읽기 프로그램은 읽는 글자 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .hint {
@@ -132,6 +317,10 @@ button {
 
 .footer p {
   margin: 0 0 6px;
+}
+
+.footer a {
+  color: inherit;
 }
 
 .notice {
