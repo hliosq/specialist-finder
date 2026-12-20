@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "concurrently -k -n web,api -c cyan,magenta \"vite\" \"node scripts/dev-api.mjs\"",
     "build": "vite build",
-    "preview": "vite build && node scripts/dev-api.mjs dist 8789"
+    "preview": "vite build && node scripts/dev-api.mjs dist 8789",
+    "deploy": "vite build && wrangler pages deploy dist --project-name near-doctor --branch main"
   },
   "dependencies": {
     "react": "^19.3.1",

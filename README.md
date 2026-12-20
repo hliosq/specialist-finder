@@ -1,5 +1,7 @@
 # 우리 동네 전문의 찾기
 
+👉 https://near-doctor.pages.dev
+
 진료과를 고르면 **그 과 전문의가 있는** 가까운 병원을 거리순으로 보여주는 웹앱이에요.
 
 "이비인후과를 진료하는 곳"과 "이비인후과 전문의가 있는 곳"은 달라요.
@@ -47,14 +49,17 @@ scripts/dev-api.mjs  로컬에서 중계 함수 켜기
 
 배포용 빌드로 확인하려면 `npm run preview` (http://localhost:8789)
 
-## Cloudflare Pages 배포 설정
+## Cloudflare Pages 배포
 
-| 항목 | 값 |
-| --- | --- |
-| 프레임워크 | 없음 (None) |
-| 빌드 명령 | `npm run build` |
-| 출력 폴더 | `dist` |
-| 환경 변수 (Secret) | `HIRA_API_KEY` = 공공데이터포털 일반 인증키 |
+이 PC에서 직접 올려요 (wrangler 로그인 필요).
+
+```
+npm run deploy
+```
+
+- 프로젝트 이름: `near-doctor` → https://near-doctor.pages.dev
+- 인증키는 Cloudflare에 Secret으로 등록돼 있어요: `npx wrangler pages secret put HIRA_API_KEY --project-name near-doctor`
+- 대시보드에서 Git 연결로 배포할 때는: 빌드 명령 `npm run build`, 출력 폴더 `dist`, 환경 변수(Secret) `HIRA_API_KEY`
 
 ## 알아두기
 

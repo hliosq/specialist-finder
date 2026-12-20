@@ -1,4 +1,4 @@
 # Cloudflare Pages 설정 (배포할 때도 이 값을 그대로 써요)
-name = "specialist-finder"
+name = "near-doctor"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-12-16"
