@@ -1,29 +1,7 @@
-import { useEffect, useState } from 'react'
-
-// 자주 찾는 진료과 (2단계에서 API와 연결할 거예요)
+// 자주 찾는 진료과 (다음 단계에서 검색과 연결할 거예요)
 const DEPARTMENTS = ['내과', '소아청소년과', '이비인후과', '피부과', '정형외과', '산부인과', '안과', '정신건강의학과']
 
 export default function App() {
-  // 1단계 확인용: 내 API(/api/hello)가 잘 응답하는지 확인해요
-  const [api, setApi] = useState({ state: 'loading' })
-
-  useEffect(() => {
-    let tries = 0
-    let timer
-    const check = () => {
-      fetch('/api/hello')
-        .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-        .then((data) => setApi({ state: data.keyLoaded ? 'ok' : 'nokey' }))
-        .catch(() => {
-          // dev 서버를 막 켰을 때는 API 쪽이 몇 초 늦게 준비돼요. 잠깐 기다렸다 다시 확인해요.
-          if (++tries < 20) timer = setTimeout(check, 1500)
-          else setApi({ state: 'error' })
-        })
-    }
-    check()
-    return () => clearTimeout(timer)
-  }, [])
-
   return (
     <div className="page">
       <header className="hero">
@@ -52,12 +30,6 @@ export default function App() {
           <p className="hint">검색 기능은 다음 단계에서 연결돼요.</p>
         </section>
 
-        <p className={`status status-${api.state}`} role="status">
-          {api.state === 'loading' && 'API 연결 확인 중…'}
-          {api.state === 'ok' && '✓ 내 API 연결됨 · 인증키 확인됨'}
-          {api.state === 'nokey' && '내 API는 연결됐지만 인증키가 없어요 (.dev.vars 확인)'}
-          {api.state === 'error' && '내 API에 연결하지 못했어요 (npm run dev로 켰는지 확인)'}
-        </p>
       </main>
 
       <footer className="footer">

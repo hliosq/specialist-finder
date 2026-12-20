@@ -122,23 +122,6 @@ button {
   text-align: center;
 }
 
-/* 1단계 확인용 상태 표시 */
-.status {
-  margin: 16px 0 0;
-  font-size: 14px;
-  text-align: center;
-  color: var(--text-faint);
-}
-
-.status-ok {
-  color: var(--accent);
-}
-
-.status-nokey,
-.status-error {
-  color: #c4361b;
-}
-
 .footer {
   margin-top: 56px;
   padding-top: 24px;
