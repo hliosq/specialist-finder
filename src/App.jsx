@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { DEPARTMENTS, RADII } from './departments.js'
 import { fetchHospitals } from './api.js'
 import LocationPicker from './LocationPicker.jsx'
+import Results from './Results.jsx'
 
 export default function App() {
   const [dept, setDept] = useState(null) // { code, name }
@@ -26,7 +27,7 @@ export default function App() {
     setSearch({ state: 'loading' })
     try {
       const result = await fetchHospitals({ lat: place.lat, lon: place.lon, radius, deptCode: dept.code })
-      if (id === requestId.current) setSearch({ state: 'done', ...result, dept, radius })
+      if (id === requestId.current) setSearch({ state: 'done', id, ...result, dept, radius })
     } catch (err) {
       if (id === requestId.current) setSearch({ state: 'error', message: err.message })
     }
@@ -94,55 +95,5 @@ export default function App() {
         </p>
       </footer>
     </div>
-  )
-}
-
-function Results({ search, onRetry }) {
-  if (search.state === 'idle') return null
-  if (search.state === 'loading') return <Loading />
-  if (search.state === 'error') {
-    return (
-      <section className="result-box error" role="alert">
-        <p>{search.message}</p>
-        <button type="button" className="secondary" onClick={onRetry}>
-          다시 시도
-        </button>
-      </section>
-    )
-  }
-
-  // 3단계 확인용: 몇 곳이 나오는지만 보여줘요. (카드와 전문의 확인은 4단계)
-  const sorted = [...search.items].sort((a, b) => a.distance - b.distance)
-  return (
-    <section className="result-box" aria-live="polite">
-      <p className="result-summary">
-        {search.radius >= 1000 ? `${search.radius / 1000}km` : `${search.radius}m`} 안에서 {search.dept.name}를 진료하는
-        곳 <strong>{search.total}곳</strong>
-      </p>
-      <ul className="preview-list">
-        {sorted.slice(0, 5).map((h) => (
-          <li key={h.ykiho}>
-            {h.yadmNm} <span>{Math.round(h.distance)}m</span>
-          </li>
-        ))}
-      </ul>
-      <p className="hint">전문의가 있는지 확인하는 기능은 다음 단계에서 붙여요.</p>
-    </section>
-  )
-}
-
-// 로딩 표시: 5초가 넘으면 느린 서버 안내를 덧붙여요
-function Loading() {
-  const [slow, setSlow] = useState(false)
-  useEffect(() => {
-    const t = setTimeout(() => setSlow(true), 5000)
-    return () => clearTimeout(t)
-  }, [])
-  return (
-    <section className="result-box" role="status" aria-live="polite">
-      <div className="spinner" aria-hidden="true" />
-      <p>병원을 찾고 있어요…</p>
-      {slow && <p className="hint">공공데이터 서버가 느려요. 조금만 기다려 주세요. (최대 40초)</p>}
-    </section>
   )
 }

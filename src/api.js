@@ -43,7 +43,7 @@ export async function findPlace(query) {
 }
 
 // 3) 근처 병원 목록 (내 중계 함수 → 심평원 병원정보서비스)
-export async function fetchHospitals({ lat, lon, radius, deptCode, rows = 30 }) {
+export async function fetchHospitals({ lat, lon, radius, deptCode, rows = 100 }) {
   const params = new URLSearchParams({
     xPos: lon.toFixed(6), // 공공 API는 x = 경도, y = 위도
     yPos: lat.toFixed(6),
@@ -56,7 +56,19 @@ export async function fetchHospitals({ lat, lon, radius, deptCode, rows = 30 }) 
   const body = data.response.body
   // 결과가 1개면 목록이 아니라 하나만 와서, 항상 목록으로 맞춰요
   const items = body.items ? [].concat(body.items.item) : []
+  // 가까운 순으로 정렬해서 돌려줘요 (공공 API 순서가 거리순과 조금 달라요)
+  items.sort((a, b) => Number(a.distance) - Number(b.distance))
   return { total: Number(body.totalCount) || 0, items }
+}
+
+// 4) 한 병원의 특정 과 전문의 수 (내 중계 함수 → 의료기관별상세정보서비스)
+export async function fetchSpecialistCount(ykiho, deptCode) {
+  const data = await getJson(`/api/specialists?ykiho=${encodeURIComponent(ykiho)}`)
+  const body = data.response.body
+  const items = body.items ? [].concat(body.items.item) : []
+  // 과 코드가 "01"처럼 글자로 올 때도, 1처럼 숫자로 올 때도 있어서 두 자리 글자로 맞춰 비교해요
+  const match = items.find((it) => String(it.dgsbjtCd).padStart(2, '0') === deptCode)
+  return match ? Number(match.dtlSdrCnt) || 0 : 0
 }
 
 // 공통: JSON 불러오기 + 쉬운 오류 문장
