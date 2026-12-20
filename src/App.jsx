@@ -1,17 +1,43 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { DEPARTMENTS, RADII } from './departments.js'
 import { fetchHospitals } from './api.js'
 import LocationPicker from './LocationPicker.jsx'
 import Results from './Results.jsx'
 
+// 지난번에 고른 조건을 이 기기 브라우저에만 기억해 둬요 (서버로 보내지 않아요)
+const SAVED_KEY = 'specialist-finder:last'
+function loadSaved() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVED_KEY)) || {}
+    return {
+      dept: DEPARTMENTS.find((d) => d.code === saved.deptCode) || null,
+      radius: RADII.some((r) => r.value === saved.radius) ? saved.radius : 1000,
+      place: saved.place && Number.isFinite(saved.place.lat) ? saved.place : null,
+    }
+  } catch {
+    return { dept: null, radius: 1000, place: null }
+  }
+}
+
 export default function App() {
-  const [dept, setDept] = useState(null) // { code, name }
-  const [radius, setRadius] = useState(1000)
-  const [place, setPlace] = useState(null) // { lat, lon, label }
+  const [saved] = useState(loadSaved)
+  const [dept, setDept] = useState(saved.dept) // { code, name }
+  const [radius, setRadius] = useState(saved.radius)
+  const [place, setPlace] = useState(saved.place) // { lat, lon, label }
   const [search, setSearch] = useState({ state: 'idle' }) // idle | loading | done | error
   const requestId = useRef(0)
 
   const canSearch = dept && place && search.state !== 'loading'
+
+  useEffect(() => {
+    try {
+      // "현재 위치"는 매번 달라질 수 있어서, 이름으로 찾은 동네만 기억해요
+      const keepPlace = place && place.label !== '현재 위치' ? place : null
+      localStorage.setItem(SAVED_KEY, JSON.stringify({ deptCode: dept?.code, radius, place: keepPlace }))
+    } catch {
+      // 사생활 보호 모드 등에서 저장이 막혀도 앱은 그대로 동작해요
+    }
+  }, [dept, radius, place])
 
   // 조건(진료과·위치·거리)이 바뀌면 예전 결과는 지워요
   function change(setter) {

@@ -52,7 +52,7 @@ export default function LocationPicker({ place, onChange }) {
           type="search"
           inputMode="search"
           enterKeyHint="search"
-          placeholder="또는 동네·역 이름 (예: 망원동, 강남역)"
+          placeholder="동네·역 이름 (예: 망원동)"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
